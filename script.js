@@ -80,6 +80,8 @@ function loadTrack(){
   audio.src = new URL(track.file, document.baseURI).href;
   audio.preload = "auto";
   audio.load();
+  $("nextBtn").classList.add("hidden");
+  $("nextBtn").textContent="НАСТУПНА ПІСНЯ ↗";
   $("answerInput").value="";
   $("answerInput").disabled=false;
   $("checkBtn").disabled=false;
@@ -145,12 +147,16 @@ function unlockNext(){
 function finishQuestion(isCorrect){
   const track=tracks[index];
   answered=true;
-  audio.pause(); $("visualizer").classList.remove("playing");
-  $("answerInput").disabled=true; $("checkBtn").disabled=true;
+  try{audio.pause();}catch(e){}
+  $("visualizer").classList.remove("playing");
+  $("answerInput").disabled=true;
+  $("checkBtn").disabled=true;
   clipButtons.forEach(b=>b.disabled=true);
+
   if(isCorrect){
     const earned=pointsBySeconds[maxSecondsUsed]||0;
-    score+=earned; correctCount++;
+    score+=earned;
+    correctCount++;
     results.push({track,correct:true,earned});
     setFeedback(`ПРАВИЛЬНО! +${earned} БАЛІВ 🧡`,"good");
   }else{
@@ -158,19 +164,12 @@ function finishQuestion(isCorrect){
     results.push({track,correct:false,earned:0});
     setFeedback(`Три спроби використано. Правильна відповідь: ${track.title} — ${track.artist}.`,"bad");
   }
+
   updateScore();
   $("hintText").textContent=isCorrect?"ВІДПОВІДЬ ЗАРАХОВАНО":"ПРАВИЛЬНУ ВІДПОВІДЬ ВІДКРИТО";
-  const nextBtn=document.createElement("button");
-  nextBtn.className="btn btn-primary next-btn";
+  const nextBtn=$("nextBtn");
   nextBtn.textContent=index===tracks.length-1?"ПОКАЗАТИ РЕЗУЛЬТАТ ↗":"НАСТУПНА ПІСНЯ ↗";
-  nextBtn.addEventListener("click",()=>{
-    nextBtn.remove();
-    index++;
-    if(index>=tracks.length) showResults();
-    else loadTrack();
-  });
-  $("feedback").appendChild(document.createElement("br"));
-  $("feedback").appendChild(nextBtn);
+  nextBtn.classList.remove("hidden");
 }
 function checkAnswer(){
   if(answered) return;
@@ -215,3 +214,10 @@ $("checkBtn").onclick=()=>{
 };
 $("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
 clipButtons.forEach(btn=>btn.addEventListener("click",()=>playClip(Number(btn.dataset.seconds))));
+
+$("nextBtn").addEventListener("click",()=>{
+  $("nextBtn").classList.add("hidden");
+  index++;
+  if(index>=tracks.length) showResults();
+  else loadTrack();
+});
