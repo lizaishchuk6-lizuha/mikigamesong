@@ -86,3 +86,5 @@ input::placeholder{color:#625d58}
 .review li .track-result.correct{color:var(--green)}
 .footer{border-top:1px solid #ffffff12;padding:18px 0 22px;text-align:center;color:#59534e;font-size:8px;letter-spacing:1.6px;font-weight:800}.footer span{color:var(--orange);padding:0 5px}
 @media(max-width:560px){.app{width:min(100% - 26px,760px)}.topbar{height:68px}.brand{font-size:23px}.top-tag{font-size:8px;letter-spacing:1px}.screen{padding-top:36px}.start-screen{min-height:calc(100vh - 115px)}.start-meta{gap:25px}.start-meta strong{font-size:27px}.player-card,.answer-card{padding:16px}.clip-buttons{gap:5px}.clip-btn{font-size:9px;padding:10px 2px}.input-row{flex-direction:column}.input-row .btn{width:100%}.answer-card label{flex-direction:column;gap:5px}.answer-card label span{text-align:left}.attempts-row{font-size:7px}.review li{font-size:10px}}
+
+.next-btn{margin-top:12px;display:block;width:100%;}
