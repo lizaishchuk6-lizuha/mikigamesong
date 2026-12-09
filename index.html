@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>GUESS THE SONG — Music Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Guess the Song home"><span>GUESS</span><b>THE SONG</b></a>
+      <div class="top-tag"><span class="live-dot"></span> MUSIC QUIZ <i>•</i> DEMO</div>
+    </header>
+
+    <section id="startScreen" class="screen start-screen">
+      <div class="eyebrow">15 TRACKS · 3 ATTEMPTS · ONE PLAYLIST</div>
+      <h1>CAN YOU<br><span>GUESS THE SONG?</span></h1>
+      <p class="intro">Впізнай пісню за коротким фрагментом. Чим менше слухаєш — тим більше балів отримуєш.</p>
+      <div class="start-meta">
+        <div><strong>15</strong><small>ПІСЕНЬ</small></div>
+        <div><strong>1500</strong><small>МАКС. БАЛІВ</small></div>
+        <div><strong>3</strong><small>СПРОБИ</small></div>
+      </div>
+      <button id="startBtn" class="btn btn-primary btn-large">ПОЧАТИ ГРУ <span>↗</span></button>
+      <p class="tiny-note">Увімкни звук перед початком.</p>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="game-heading">
+        <div>
+          <div class="eyebrow">GUESS THE SONG</div>
+          <h2>ВПІЗНАЙ <span>ТРЕК</span></h2>
+        </div>
+        <div class="score-chip"><small>БАЛИ</small><strong id="scoreNow">0</strong></div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="questionCounter">ПИТАННЯ 01 / 15</span><span id="progressPercent">7%</span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      </div>
+
+      <div class="player-card">
+        <div class="player-top"><span class="orange-dot"></span><span>NOW PLAYING</span><span class="track-number" id="trackNumber">TRACK 01</span></div>
+        <div class="visualizer" id="visualizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="player-caption"><strong id="clipLabel">1 SECOND</strong><span id="audioStatus">READY TO PLAY</span></div>
+        <div class="clip-buttons">
+          <button class="clip-btn active" data-seconds="1">▶ 1 SEC <small>100 PTS</small></button>
+          <button class="clip-btn" data-seconds="2" disabled>▶ 2 SEC <small>75 PTS</small></button>
+          <button class="clip-btn" data-seconds="5" disabled>▶ 5 SEC <small>50 PTS</small></button>
+          <button class="clip-btn" data-seconds="10" disabled>▶ 10 SEC <small>25 PTS</small></button>
+        </div>
+        <p class="clip-hint">Кожна наступна кнопка відкриває довший фрагмент. Усі фрагменти починаються з початку запису.</p>
+        <audio id="audioPlayer" preload="metadata"></audio>
+      </div>
+
+      <div class="answer-card">
+        <label for="answerInput">ТВОЯ ВІДПОВІДЬ <span>НАЗВА ПІСНІ + ВИКОНАВЕЦЬ</span></label>
+        <div class="input-row">
+          <input id="answerInput" type="text" autocomplete="off" placeholder="Наприклад: Song — Artist">
+          <button id="checkBtn" class="btn btn-primary">ПЕРЕВІРИТИ <span>↗</span></button>
+        </div>
+        <div class="attempts-row"><span id="attemptsText">СПРОБИ: 0 / 3</span><span id="hintText">ВВЕДИ НАЗВУ ТА ВИКОНАВЦЯ</span></div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      </div>
+      <div class="bottom-line"><span>GUESS THE SONG</span><span>BLACK × ORANGE</span></div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen hidden">
+      <div class="eyebrow">END OF THE PLAYLIST</div>
+      <div class="trophy">✦</div>
+      <h2>QUIZ <span>COMPLETED</span></h2>
+      <div class="final-score"><strong id="finalScore">0</strong><span>/ 1500</span></div>
+      <p class="result-caption">ТВІЙ ФІНАЛЬНИЙ РЕЗУЛЬТАТ</p>
+      <div class="stats-grid">
+        <div><strong id="correctCount">0/15</strong><small>ВГАДАНО</small></div>
+        <div><strong id="wrongCount">0</strong><small>НЕ ВГАДАНО</small></div>
+        <div><strong id="accuracy">0%</strong><small>ТОЧНІСТЬ</small></div>
+      </div>
+      <div class="review">
+        <div class="review-head"><h3>ПРАВИЛЬНІ ВІДПОВІДІ</h3><span>15 TRACKS</span></div>
+        <ol id="reviewList"></ol>
+      </div>
+      <button id="restartBtn" class="btn btn-primary btn-large">ЗІГРАТИ ЩЕ РАЗ <span>↗</span></button>
+    </section>
+
+    <footer class="footer">GUESS THE SONG <span>©</span> MUSIC QUIZ DEMO</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
