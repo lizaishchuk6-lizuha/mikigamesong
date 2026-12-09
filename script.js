@@ -131,6 +131,7 @@ function unlockNext(){
   if(next){unlocked=next;setClipButtons();}
 }
 function finishQuestion(isCorrect){
+  const track=tracks[index];
   answered=true;
   audio.pause(); $("visualizer").classList.remove("playing");
   $("answerInput").disabled=true; $("checkBtn").disabled=true;
