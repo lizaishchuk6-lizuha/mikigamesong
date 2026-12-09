@@ -75,8 +75,11 @@ function setClipButtons(){
 function loadTrack(){
   const track=tracks[index];
   attempts=0; maxSecondsUsed=1; unlocked=1; answered=false;
-  audio.pause(); audio.removeAttribute("src"); audio.load();
-  audio.src=track.file;
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.src = new URL(track.file, document.baseURI).href;
+  audio.preload = "auto";
+  audio.load();
   $("answerInput").value="";
   $("answerInput").disabled=false;
   $("checkBtn").disabled=false;
@@ -91,7 +94,11 @@ function playClip(seconds){
   if(answered) return;
   const track=tracks[index];
   if(seconds>unlocked) return;
-  if(!audio.getAttribute("src")) audio.src=track.file;
+  const expectedSrc = new URL(track.file, document.baseURI).href;
+  if(audio.src !== expectedSrc){
+    audio.src = expectedSrc;
+    audio.load();
+  }
   audio.pause();
   if(stopAtHandler){
     audio.removeEventListener("timeupdate", stopAtHandler);
