@@ -1,21 +1,21 @@
 // GUESS THE SONG — demo quiz
 // Keep the authorized MP3 files in the repository root, next to index.html.
 const tracks = [
-  {artist:"Ozzy Osbourne", title:"No More Tears", file:"01.mp3", aliases:["no more tears"]},
-  {artist:"Guns N' Roses", title:"Sweet Child O' Mine", file:"02.mp3", aliases:["sweet child of mine","sweet child o mine"]},
-  {artist:"AC/DC", title:"Thunderstruck", file:"03.mp3", aliases:["thunderstruck"]},
-  {artist:"Queen", title:"Bohemian Rhapsody", file:"04.mp3", aliases:["bohemian rhapsody"]},
-  {artist:"Maneskin", title:"Beggin'", file:"05.mp3", aliases:["beggin","beggin'","måneskin"]},
-  {artist:"Evanescence", title:"Bring Me To Life", file:"06.mp3", aliases:["bring me to life"]},
-  {artist:"Deftones", title:"Change (In the House of Flies)", file:"07.mp3", aliases:["change","change in the house of flies"]},
-  {artist:"Плач Єремії", title:"Вона", file:"08.mp3", aliases:["плач єрмії","vona","она"]},
-  {artist:"Britney Spears", title:"...Baby One More Time", file:"09.mp3", aliases:["baby one more time","...baby one more time"]},
-  {artist:"The Animals", title:"House of the Rising Sun", file:"10.mp3", aliases:["house of the rising sun"]},
-  {artist:"The Elliens", title:"Crawling Whispers", file:"11.mp3", aliases:["crawling whispers","the elliens"]},
-  {artist:"Michael Jackson", title:"Billie Jean", file:"12.mp3", aliases:["billie jean"]},
-  {artist:"Slash", title:"Anastasia", file:"13.mp3", aliases:["anastasia"]},
-  {artist:"Radiohead", title:"Creep", file:"14.mp3", aliases:["creep"]},
-  {artist:"The Elliens", title:"Твоя Дівчина ПЗ", file:"15.mp3", aliases:["твоя дівчина пз","твоя девушка пз"]}
+  {artist:"Ozzy Osbourne", title:"No More Tears", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/01.mp3", aliases:["no more tears"]},
+  {artist:"Guns N' Roses", title:"Sweet Child O' Mine", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/02.mp3", aliases:["sweet child of mine","sweet child o mine"]},
+  {artist:"AC/DC", title:"Thunderstruck", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/03.mp3", aliases:["thunderstruck"]},
+  {artist:"Queen", title:"Bohemian Rhapsody", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/04.mp3", aliases:["bohemian rhapsody"]},
+  {artist:"Maneskin", title:"Beggin'", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/05.mp3", aliases:["beggin","beggin'","måneskin"]},
+  {artist:"Evanescence", title:"Bring Me To Life", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/06.mp3", aliases:["bring me to life"]},
+  {artist:"Deftones", title:"Change (In the House of Flies)", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/07.mp3", aliases:["change","change in the house of flies"]},
+  {artist:"Плач Єремії", title:"Вона", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/08.mp3", aliases:["плач єрмії","vona","она"]},
+  {artist:"Britney Spears", title:"...Baby One More Time", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/09.mp3", aliases:["baby one more time","...baby one more time"]},
+  {artist:"The Animals", title:"House of the Rising Sun", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/10.mp3", aliases:["house of the rising sun"]},
+  {artist:"The Elliens", title:"Crawling Whispers", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/11.mp3", aliases:["crawling whispers","the elliens"]},
+  {artist:"Michael Jackson", title:"Billie Jean", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/12.mp3", aliases:["billie jean"]},
+  {artist:"Slash", title:"Anastasia", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/13.mp3", aliases:["anastasia"]},
+  {artist:"Radiohead", title:"Creep", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/14.mp3", aliases:["creep"]},
+  {artist:"The Elliens", title:"Твоя Дівчина ПЗ", file:"https://lizaishchuk6-lizuha.github.io/mikigamesong/15.mp3", aliases:["твоя дівчина пз","твоя девушка пз"]}
 ];
 
 const pointsBySeconds = {1:100, 2:75, 5:50, 10:25};
@@ -125,14 +125,19 @@ function playClip(seconds){
     }
   };
   audio.addEventListener("timeupdate",stopAtHandler);
-  audio.play().catch(()=>{
-    $("audioStatus").textContent="AUDIO FILE NOT FOUND";
+  audio.play().catch((error)=>{
     $("visualizer").classList.remove("playing");
-    setFeedback(`Не знайшла файл ${track.file}. Перевір, що він завантажений у головну папку репозиторію.`, "bad");
+    if(error && error.name==="NotAllowedError"){
+      $("audioStatus").textContent="TAP PLAY AGAIN";
+      setFeedback("Браузер заблокував відтворення. Натисни кнопку фрагмента ще раз.", "bad");
+    }else{
+      $("audioStatus").textContent="AUDIO ERROR";
+      setFeedback("Не вдалося відтворити аудіо. Спробуй ще раз або перейди до наступного фрагмента.", "bad");
+    }
   });
 }
 audio.addEventListener("ended",()=>{$("audioStatus").textContent="FRAGMENT FINISHED";$("visualizer").classList.remove("playing")});
-audio.addEventListener("error",()=>{$("audioStatus").textContent="AUDIO FILE NOT FOUND";$("visualizer").classList.remove("playing")});
+audio.addEventListener("error",()=>{$("audioStatus").textContent="AUDIO ERROR";$("visualizer").classList.remove("playing");setFeedback("Помилка завантаження аудіо. Натисни фрагмент ще раз.", "bad")});
 function unlockNext(){
   const next=durations.find(d=>d>unlocked);
   if(next){unlocked=next;setClipButtons();}
