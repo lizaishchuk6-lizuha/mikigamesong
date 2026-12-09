@@ -1,5 +1,5 @@
 // GUESS THE SONG — demo quiz
-// Add your own authorized audio files to /audio using the exact filenames listed below.
+// Keep the authorized MP3 files in the repository root, next to index.html.
 const tracks = [
   {artist:"Ozzy Osbourne", title:"No More Tears", file:"01.mp3", aliases:["no more tears"]},
   {artist:"Guns N' Roses", title:"Sweet Child O' Mine", file:"02.mp3", aliases:["sweet child of mine","sweet child o mine"]},
@@ -76,7 +76,7 @@ function loadTrack(){
   const track=tracks[index];
   attempts=0; maxSecondsUsed=1; unlocked=1; answered=false;
   audio.pause(); audio.removeAttribute("src"); audio.load();
-  audio.src="audio/"+track.file;
+  audio.src=track.file;
   $("answerInput").value="";
   $("answerInput").disabled=false;
   $("checkBtn").disabled=false;
@@ -91,7 +91,7 @@ function playClip(seconds){
   if(answered) return;
   const track=tracks[index];
   if(seconds>unlocked) return;
-  if(!audio.getAttribute("src")) audio.src="audio/"+track.file;
+  if(!audio.getAttribute("src")) audio.src=track.file;
   audio.pause();
   if(stopAtHandler){
     audio.removeEventListener("timeupdate", stopAtHandler);
@@ -121,7 +121,7 @@ function playClip(seconds){
   audio.play().catch(()=>{
     $("audioStatus").textContent="AUDIO FILE NOT FOUND";
     $("visualizer").classList.remove("playing");
-    setFeedback(`Не знайшла файл audio/${track.file}. Додай його в папку audio.`, "bad");
+    setFeedback(`Не знайшла файл ${track.file}. Перевір, що він завантажений у головну папку репозиторію.`, "bad");
   });
 }
 audio.addEventListener("ended",()=>{$("audioStatus").textContent="FRAGMENT FINISHED";$("visualizer").classList.remove("playing")});
