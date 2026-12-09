@@ -204,6 +204,14 @@ function startGame(){
 }
 $("startBtn").addEventListener("click",startGame);
 $("restartBtn").addEventListener("click",startGame);
-$("checkBtn").addEventListener("click",checkAnswer);
+$("checkBtn").type="button";
+$("checkBtn").onclick=()=>{
+  try {
+    checkAnswer();
+  } catch(error) {
+    console.error("Quiz answer error:",error);
+    setFeedback("СТАЛАСЯ ПОМИЛКА ПІД ЧАС ПЕРЕВІРКИ. ОНОВИ СТОРІНКУ Й СПРОБУЙ ЩЕ РАЗ.","bad");
+  }
+};
 $("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
 clipButtons.forEach(btn=>btn.addEventListener("click",()=>playClip(Number(btn.dataset.seconds))));
