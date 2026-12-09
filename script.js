@@ -145,42 +145,79 @@ function unlockNext(){
   if(next){unlocked=next;setClipButtons();}
 }
 function finishQuestion(isCorrect){
-  const track=tracks[index];
-  answered=true;
-  try{audio.pause();}catch(e){}
-  $("visualizer").classList.remove("playing");
-  $("answerInput").disabled=true;
-  $("checkBtn").disabled=true;
-  clipButtons.forEach(b=>b.disabled=true);
+  const track = tracks[index];
+  answered = true;
 
-  if(isCorrect){
-    const earned=pointsBySeconds[maxSecondsUsed]||0;
-    score+=earned;
-    correctCount++;
-    results.push({track,correct:true,earned});
-    setFeedback(`ПРАВИЛЬНО! +${earned} БАЛІВ 🧡`,"good");
-  }else{
-    wrongCount++;
-    results.push({track,correct:false,earned:0});
-    setFeedback(`Три спроби використано. Правильна відповідь: ${track.title} — ${track.artist}.`,"bad");
+  // Stop playback and lock the current question.
+  try { audio.pause(); } catch (e) {}
+  $("visualizer").classList.remove("playing");
+  $("answerInput").disabled = true;
+  $("checkBtn").disabled = true;
+  clipButtons.forEach(button => { button.disabled = true; });
+
+  let message;
+  let kind;
+  if (isCorrect) {
+    const earned = pointsBySeconds[maxSecondsUsed] || 0;
+    score += earned;
+    correctCount += 1;
+    results.push({track: track, correct: true, earned: earned});
+    message = "ПРАВИЛЬНО! +" + earned + " БАЛІВ 🧡";
+    kind = "good";
+    $("hintText").textContent = "ВІДПОВІДЬ ЗАРАХОВАНО";
+  } else {
+    wrongCount += 1;
+    results.push({track: track, correct: false, earned: 0});
+    message = "ТРИ СПРОБИ ВИКОРИСТАНО. ПРАВИЛЬНА ВІДПОВІДЬ: " + track.title + " — " + track.artist + ".";
+    kind = "bad";
+    $("hintText").textContent = "ПРАВИЛЬНУ ВІДПОВІДЬ ВІДКРИТО";
   }
 
-  updateScore();
-  $("hintText").textContent=isCorrect?"ВІДПОВІДЬ ЗАРАХОВАНО":"ПРАВИЛЬНУ ВІДПОВІДЬ ВІДКРИТО";
-  const nextBtn=$("nextBtn");
-  nextBtn.textContent=index===tracks.length-1?"ПОКАЗАТИ РЕЗУЛЬТАТ ↗":"НАСТУПНА ПІСНЯ ↗";
+  // Update visible result without relying on nested/dynamic button creation.
+  const feedback = $("feedback");
+  feedback.textContent = message;
+  feedback.className = "feedback " + kind;
+  $("scoreNow").textContent = String(score);
+
+  const nextBtn = $("nextBtn");
+  nextBtn.textContent = (index === tracks.length - 1)
+    ? "ПОКАЗАТИ РЕЗУЛЬТАТ ↗"
+    : "НАСТУПНА ПІСНЯ ↗";
+  nextBtn.disabled = false;
   nextBtn.classList.remove("hidden");
+  nextBtn.style.display = "block";
 }
+
 function checkAnswer(){
-  if(answered) return;
-  const value=$("answerInput").value.trim();
-  if(!value){setFeedback("Спочатку введи назву пісні та виконавця.","bad");return;}
-  attempts++; updateAttempts();
-  if(acceptedAnswer(value,tracks[index])){finishQuestion(true);return;}
-  if(attempts>=3){finishQuestion(false);return;}
-  setFeedback(`Не зовсім! Спробуй ще раз. Залишилося спроб: ${3-attempts}.`,"bad");
-  $("answerInput").focus();
+  if (answered) return;
+  const input = $("answerInput").value.trim();
+  if (!input) {
+    setFeedback("СПОЧАТКУ ВВЕДИ НАЗВУ ПІСНІ ТА ВИКОНАВЦЯ.", "bad");
+    return;
+  }
+
+  attempts += 1;
+  updateAttempts();
+
+  try {
+    const correct = acceptedAnswer(input, tracks[index]);
+    if (correct) {
+      finishQuestion(true);
+      return;
+    }
+    if (attempts >= 3) {
+      finishQuestion(false);
+      return;
+    }
+    setFeedback("НЕ ЗОВСІМ! СПРОБУЙ ЩЕ РАЗ. ЗАЛИШИЛОСЯ СПРОБ: " + (3 - attempts) + ".", "bad");
+    $("answerInput").focus();
+  } catch (error) {
+    console.error("Answer check failed:", error);
+    $("feedback").textContent = "ПОМИЛКА ПЕРЕВІРКИ. СПРОБУЙ ОНОВИТИ СТОРІНКУ.";
+    $("feedback").className = "feedback bad";
+  }
 }
+
 function showResults(){
   showScreen(resultScreen);
   $("finalScore").textContent=score;
